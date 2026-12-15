@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<title>Scaffolding</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#0B1220;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#F4F5F7}
+  #splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px 28px calc(24px + env(safe-area-inset-bottom));
+    background:radial-gradient(120% 70% at 50% 38%,#1F2A44 0%,#111827 55%,#0B1220 100%);transition:opacity .35s ease;overflow:hidden}
+  /* faint scaffold grid in the background */
+  #splash:before{content:"";position:absolute;inset:-20%;background:
+    repeating-linear-gradient(90deg,transparent 0 78px,rgba(255,194,26,.05) 78px 80px),
+    repeating-linear-gradient(0deg,transparent 0 78px,rgba(255,194,26,.05) 78px 80px);
+    -webkit-mask:radial-gradient(60% 50% at 50% 40%,#000 0%,transparent 75%);mask:radial-gradient(60% 50% at 50% 40%,#000 0%,transparent 75%)}
+  .logo{position:relative;width:124px;height:124px;border-radius:30px;background:linear-gradient(180deg,#FFD03D,#F5B400);
+    box-shadow:0 18px 40px -12px rgba(245,180,0,.55),0 0 0 1px rgba(255,255,255,.12) inset;animation:pop .6s cubic-bezier(.2,1.2,.3,1) both}
+  .logo svg{width:100%;height:100%;display:block}
+  .logo:after{content:"";position:absolute;inset:-14px;border-radius:40px;border:1.5px solid rgba(255,194,26,.35);animation:ring 2.2s ease-out infinite}
+  .t{position:relative;margin-top:26px;animation:up .6s .12s ease both}
+  .t b{display:block;font-size:21px;font-weight:800;letter-spacing:.2px;line-height:1.35}
+  .t small{display:block;margin-top:6px;color:#94A3B8;font-size:13px;letter-spacing:1.6px;text-transform:uppercase}
+  .bar{position:relative;width:148px;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:30px;animation:up .6s .2s ease both}
+  .bar i{position:absolute;top:0;bottom:0;width:40%;border-radius:4px;background:linear-gradient(90deg,#FFC21A,#FFE08A);animation:load 1.15s ease-in-out infinite}
+  .foot{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:0;right:0;font-size:11.5px;color:#64748B;letter-spacing:.4px}
+  @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+  @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes ring{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.18)}}
+  @keyframes load{0%{left:-40%}100%{left:100%}}
+  #help{position:relative;display:none;flex-direction:column;gap:10px;width:100%;max-width:320px;margin-top:26px}
+  #help p{margin:0 0 4px;font-size:14px;line-height:1.6;color:#CBD5E1}
+  #help a{display:block;background:#FFC21A;color:#111827;text-decoration:none;font-weight:800;border-radius:14px;padding:14px}
+  #help a.alt{background:rgba(255,255,255,.04);color:#fff;border:1.5px solid #334155;font-weight:700}
+</style>
+</head>
+<body>
+<iframe id="app" title="Scaffolding" allow="camera; clipboard-write"></iframe>
+<div id="splash">
+  <div class="logo"><svg viewBox="0 0 512 512" aria-hidden="true"><line x1="212.2" y1="324.1" x2="367.1" y2="162.2" stroke="#16181B" stroke-width="11.7" stroke-linecap="round" opacity="0.55"/><line x1="212.2" y1="162.2" x2="367.1" y2="324.1" stroke="#16181B" stroke-width="11.7" stroke-linecap="round" opacity="0.55"/><line x1="207.0" y1="119.9" x2="207.0" y2="329.4" stroke="#16181B" stroke-width="16.7" stroke-linecap="round" opacity="1"/><line x1="143.6" y1="192.1" x2="143.6" y2="304.7" stroke="#16181B" stroke-width="9.2" stroke-linecap="round" opacity="1"/><line x1="194.6" y1="158.6" x2="194.6" y2="271.3" stroke="#16181B" stroke-width="9.2" stroke-linecap="round" opacity="1"/><line x1="143.6" y1="229.9" x2="194.6" y2="196.5" stroke="#16181B" stroke-width="9.2" stroke-linecap="round" opacity="1"/><line x1="143.6" y1="269.5" x2="194.6" y2="236.1" stroke="#16181B" stroke-width="9.2" stroke-linecap="round" opacity="1"/><line x1="131.3" y1="181.5" x2="207.0" y2="142.8" stroke="#16181B" stroke-width="16.7" stroke-linecap="round" opacity="1"/><line x1="131.3" y1="195.6" x2="207.0" y2="156.9" stroke="#16181B" stroke-width="9.2" stroke-linecap="round" opacity="1"/><line x1="131.3" y1="155.1" x2="131.3" y2="385.7" stroke="#16181B" stroke-width="16.7" stroke-linecap="round" opacity="1"/><polygon points="111.9,389.2 131.3,380.4 150.6,389.2 131.3,398.0" fill="#16181B"/><polygon points="187.6,332.9 207.0,324.1 226.3,332.9 207.0,341.7" fill="#16181B"/><line x1="372.4" y1="119.9" x2="372.4" y2="329.4" stroke="#16181B" stroke-width="16.7" stroke-linecap="round" opacity="1"/><line x1="309.0" y1="192.1" x2="309.0" y2="304.7" stroke="#16181B" stroke-width="9.2" stroke-linecap="round" opacity="1"/><line x1="360.1" y1="158.6" x2="360.1" y2="271.3" stroke="#16181B" stroke-width="9.2" stroke-linecap="round" opacity="1"/><line x1="309.0" y1="229.9" x2="360.1" y2="196.5" stroke="#16181B" stroke-width="9.2" stroke-linecap="round" opacity="1"/><line x1="309.0" y1="269.5" x2="360.1" y2="236.1" stroke="#16181B" stroke-width="9.2" stroke-linecap="round" opacity="1"/><line x1="296.7" y1="181.5" x2="372.4" y2="142.8" stroke="#16181B" stroke-width="16.7" stroke-linecap="round" opacity="1"/><line x1="296.7" y1="195.6" x2="372.4" y2="156.9" stroke="#16181B" stroke-width="9.2" stroke-linecap="round" opacity="1"/><line x1="296.7" y1="155.1" x2="296.7" y2="385.7" stroke="#16181B" stroke-width="16.7" stroke-linecap="round" opacity="1"/><polygon points="277.4,389.2 296.7,380.4 316.1,389.2 296.7,398.0" fill="#16181B"/><polygon points="353.0,332.9 372.4,324.1 391.8,332.9 372.4,341.7" fill="#16181B"/><line x1="136.6" y1="204.4" x2="291.4" y2="369.8" stroke="#16181B" stroke-width="13.4" stroke-linecap="round" opacity="1"/><line x1="136.6" y1="369.8" x2="291.4" y2="204.4" stroke="#16181B" stroke-width="13.4" stroke-linecap="round" opacity="1"/></svg></div>
+  <div class="t"><b>ระบบบริหารจัดการเช่า-คืนนั่งร้าน</b><small>Scaffolding Rental Management</small></div>
+  <div class="bar" id="dots"><i></i></div>
+  <div id="help">
+    <p>เปิดระบบไม่ได้ อาจเพราะยังไม่ได้ลงชื่อเข้าใช้บัญชี Google ในเบราว์เซอร์ Chrome</p>
+    <a id="login" href="https://accounts.google.com/" target="_blank" rel="noopener">ลงชื่อเข้าใช้ Google</a>
+    <a id="direct" class="alt" target="_blank" rel="noopener">เปิดระบบในเบราว์เซอร์</a>
+    <a class="alt" href="./">ลองใหม่</a>
+  </div>
+  <div class="foot">กำลังเชื่อมต่อกับ Google อย่างปลอดภัย</div>
+</div>
+<script>
+/* ===== ใส่ลิงก์ Web app ของ Google Apps Script (ลงท้ายด้วย /exec) ระหว่างเครื่องหมาย ' ' ===== */
+const APP_URL = 'https://script.google.com/macros/s/AKfycbx3RikLkGLZRadOMbXCdNDpVq1cZ79Dl9a2TXu81-eCPcwZAdbZqLCNwz-3os41qmf2Cg/exec';
+
+const f=document.getElementById('app'),sp=document.getElementById('splash');
+document.getElementById('direct').href=APP_URL;
+let ok=false;
+addEventListener('message',e=>{if(e.data==='scaffold-ready'&&!ok){ok=true;sp.style.opacity=0;setTimeout(()=>sp.remove(),300)}});
+if(!/^https:\/\/script\.google\.com\//.test(APP_URL)){document.getElementById('dots').remove();document.getElementById('help').style.display='flex';document.querySelector('#help p').textContent='ยังไม่ได้ใส่ลิงก์ Web app ในไฟล์ index.html';}
+else{f.src=APP_URL;setTimeout(()=>{if(!ok){document.getElementById('dots').remove();document.getElementById('help').style.display='flex'}},15000)}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
