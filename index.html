@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Scaffolding">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
   html,body{margin:0;height:100%;background:#0E0F12;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Thai",sans-serif;overflow:hidden}
   /* 2px larger than the screen: on fractional-pixel screens the frame's content stops just short of its edge and a light hairline showed there */
@@ -64,6 +64,11 @@ const APP_URL = 'https://script.google.com/macros/s/AKfycbx3RikLkGLZRadOMbXCdNDp
 const f=document.getElementById('app'),sp=document.getElementById('splash');
 document.getElementById('direct').href=APP_URL;
 let ok=false;
+/* iPhone (เปิดจากไอคอนหน้าจอโฮม): เลื่อนแอปลงมาใต้นาฬิกา/แบตเตอรี่ และให้ยาวถึงขอบล่างจริง
+   ถ้า iPhone กันแถบนาฬิกาไว้ให้อยู่แล้ว ค่า top จะเป็น 0 และไม่ปรับอะไร */
+function fit(){if(navigator.standalone!==true)return;const p=document.createElement('div');p.style.cssText='position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top);visibility:hidden';document.body.appendChild(p);const top=p.offsetHeight;p.remove();
+  if(top>0&&innerHeight>innerWidth){f.style.top=top+'px';f.style.height=(Math.max(screen.height,innerHeight)-top+2)+'px'}else{f.style.top='';f.style.height=''}}
+fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('pageshow',fit);
 /* เก็บบัตรผ่าน login และสำเนาข้อมูลไว้ในหน้านี้ (iPhone ลบข้อมูลของหน้าเว็บที่อยู่ในกรอบทุกครั้งที่ปิดแอพ แต่เก็บของหน้านี้ไว้) */
 const KS=['tok','data','dver','dem','me'],K=k=>'scf-h-'+k;
 /* ตอบเฉพาะหน้าแอพที่อยู่ในกรอบของหน้านี้เท่านั้น · หน้าต่างหรือเว็บอื่นขอบัตรผ่านไม่ได้ */
