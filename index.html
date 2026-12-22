@@ -65,7 +65,9 @@ document.getElementById('direct').href=APP_URL;
 let ok=false;
 /* เก็บบัตรผ่าน login และสำเนาข้อมูลไว้ในหน้านี้ (iPhone ลบข้อมูลของหน้าเว็บที่อยู่ในกรอบทุกครั้งที่ปิดแอพ แต่เก็บของหน้านี้ไว้) */
 const KS=['tok','data','dver','dem','me'],K=k=>'scf-h-'+k;
-addEventListener('message',e=>{const d=e.data;let host='';try{host=new URL(e.origin).hostname}catch(x){}if(!d||typeof d!=='object'||!/\.googleusercontent\.com$/.test(host))return;
+/* ตอบเฉพาะหน้าแอพที่อยู่ในกรอบของหน้านี้เท่านั้น · หน้าต่างหรือเว็บอื่นขอบัตรผ่านไม่ได้ */
+const mine=w=>{try{for(let i=0;w&&i<8;i++){if(w===f.contentWindow)return true;if(w===w.parent)return false;w=w.parent}}catch(x){}return false};
+addEventListener('message',e=>{if(!mine(e.source))return;const d=e.data;let host='';try{host=new URL(e.origin).hostname}catch(x){}if(!d||typeof d!=='object'||!/\.googleusercontent\.com$/.test(host))return;
   if(d.scf==='get'){const o={scf:'got',id:d.id};KS.forEach(k=>{try{const v=localStorage.getItem(K(k));o[k]=k==='me'&&v?JSON.parse(v):v}catch(x){}});e.source.postMessage(o,e.origin)}
   else if(d.scf==='set'){KS.forEach(k=>{if(!(k in d))return;try{if(d[k]==null)localStorage.removeItem(K(k));else localStorage.setItem(K(k),k==='me'?JSON.stringify(d[k]):String(d[k]))}catch(x){if(k==='data')try{localStorage.removeItem(K('data'))}catch(y){}}})}});
 addEventListener('message',e=>{if(e.data==='scaffold-ready'&&!ok){ok=true;sp.style.opacity=0;setTimeout(()=>sp.remove(),300)}});
