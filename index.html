@@ -70,7 +70,7 @@ function fit(){if(navigator.standalone!==true)return;const p=document.createElem
   if(top>0&&innerHeight>innerWidth){f.style.top=top+'px';f.style.height=(Math.max(screen.height,innerHeight)-top+2)+'px'}else{f.style.top='';f.style.height=''}}
 fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));addEventListener('pageshow',fit);
 /* เก็บบัตรผ่าน login และสำเนาข้อมูลไว้ในหน้านี้ (iPhone ลบข้อมูลของหน้าเว็บที่อยู่ในกรอบทุกครั้งที่ปิดแอพ แต่เก็บของหน้านี้ไว้) */
-const KS=['tok','data','dver','dem','me'],K=k=>'scf-h-'+k;
+const KS=['tok','data','dver','dem','me','logos'],K=k=>'scf-h-'+k;
 /* ตอบเฉพาะหน้าแอพที่อยู่ในกรอบของหน้านี้เท่านั้น · หน้าต่างหรือเว็บอื่นขอบัตรผ่านไม่ได้ */
 const mine=w=>{try{for(let i=0;w&&i<8;i++){if(w===f.contentWindow)return true;if(w===w.parent)return false;w=w.parent}}catch(x){}return false};
 addEventListener('message',e=>{if(!mine(e.source))return;const d=e.data;let host='';try{host=new URL(e.origin).hostname}catch(x){}if(!d||typeof d!=='object'||!/\.googleusercontent\.com$/.test(host))return;
